@@ -1,0 +1,29 @@
+# Provisions an internet-facing AWS Application Load Balancer (the cloud load
+# balancer) via the AWS Load Balancer Controller. Pods run on private-subnet
+# nodes; the ALB lives in the public subnets and routes inbound traffic to them.
+#
+# WARNING: this publishes the app to the entire internet. Combined with the
+# cluster-admin binding, an app-level flaw reaches the Kubernetes API with full
+# privileges. Intentional for the demo.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: case-app
+  namespace: case-app
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: case-app
+                port:
+                  number: 80

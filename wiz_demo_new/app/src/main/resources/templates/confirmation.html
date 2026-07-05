@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Case Submitted</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; }
+        .confirmation { font-size: 1.4rem; font-weight: 700; color: #0a7d33; }
+        dt { font-weight: 600; margin-top: .75rem; }
+        a { display: inline-block; margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <p>Your case has been created successfully.</p>
+        <p>Confirmation number:</p>
+        <p class="confirmation" th:text="${case.confirmationNumber}">CASE-2026-XXXXXXXX</p>
+
+        <dl>
+            <dt>Title</dt>
+            <dd th:text="${case.title}"></dd>
+            <dt>Priority</dt>
+            <dd th:text="${case.priority}"></dd>
+            <dt>Submitted by</dt>
+            <dd th:text="${case.submitterName} + ' (' + ${case.submitterEmail} + ')'"></dd>
+        </dl>
+    </div>
+    <a th:href="@{/}">Create another case</a>
+</body>
+</html>
